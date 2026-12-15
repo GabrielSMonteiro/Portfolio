@@ -1,16 +1,43 @@
-# React + Vite
+# Portfólio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site pessoal de Gabriel Monteiro construído com React, Three.js e Tailwind CSS.
 
-Currently, two official plugins are available:
+## Sobre o projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A página inicial é dividida em duas áreas: uma parte pessoal e uma parte profissional, com um modelo 3D interativo no centro. Na área profissional estão reunidos projetos pessoais, trabalhos da graduação em Engenharia de Software na UnB, projetos da Empresa Júnior EletronJun e contribuições feitas no GitHub e no GitLab.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 18
+- Vite
+- Three.js (React Three Fiber e Drei)
+- Framer Motion
+- React Router
+- Tailwind CSS
 
-## Expanding the ESLint configuration
+## Como rodar localmente
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Pré-requisitos: Node.js e npm instalados.
+
+```bash
+git clone https://github.com/GabrielSMonteiro/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
+```
+
+Depois disso, abra `http://localhost:5173` no navegador.
+
+Para gerar o build de produção:
+
+```bash
+npm run build
+```
+
+## Estrutura principal
+
+- `src/components/SplitLanding.jsx`: tela inicial dividida com o modelo 3D.
+- `src/components/PersonalScreen.jsx`: página pessoal e contatos.
+- `src/components/ProfessionalScreen.jsx`: formação, ferramentas, destaques e lista filtrável de projetos.
+- `src/constants/projects.js`: dados do perfil e lista dos projetos.
+- `public/projects/`: imagens e capturas dos projetos exibidos.
