@@ -918,7 +918,8 @@ export const PROJECTS = [
       "Site pessoal com tela inicial dividida entre área pessoal e profissional, modelo 3D em React Three Fiber e listagem filtrável dos projetos.",
     tags: ["React", "Three.js", "Framer Motion", "Tailwind CSS", "Vite"],
     githubUrl: "https://github.com/GabrielSMonteiro/Portfolio",
-    liveUrl: null,
+    liveUrl: "https://gabrielmonteiro.me",
+    liveLabel: "gabrielmonteiro.me",
   },
 ];
 
