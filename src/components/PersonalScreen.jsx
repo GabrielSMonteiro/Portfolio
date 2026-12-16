@@ -32,8 +32,8 @@ const PersonalScreen = () => {
       </div>
 
       {/* Sticky minimalist navigation */}
-      <header className="sticky top-0 z-40 bg-[#070a17]/75 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#070a17]/80 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-5xl mx-auto px-5 sm:px-10 h-14 sm:h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-5">
             <Link
               to="/"
@@ -57,7 +57,7 @@ const PersonalScreen = () => {
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 pt-16 sm:pt-24 pb-24">
+      <main className="relative z-10 max-w-5xl mx-auto px-5 sm:px-10 pt-10 sm:pt-24 pb-16 sm:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -74,13 +74,13 @@ const PersonalScreen = () => {
           </p>
         </motion.div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-white/10 pt-12">
+        <div className="mt-10 sm:mt-16 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 border-t border-white/10 pt-8 sm:pt-12">
           {/* Cruzeiro feature block */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT_EXPO }}
-            className="md:col-span-5 p-8 rounded-2xl flex flex-col justify-between min-h-[240px]"
+            className="md:col-span-5 p-6 sm:p-8 rounded-2xl flex flex-col justify-between min-h-[200px] sm:min-h-[240px]"
             style={{
               background:
                 "linear-gradient(145deg, rgba(28,75,142,0.55) 0%, rgba(12,34,76,0.65) 100%)",
@@ -106,7 +106,7 @@ const PersonalScreen = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.25, ease: EASE_OUT_EXPO }}
-            className="md:col-span-3 p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm"
+            className="md:col-span-3 p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm"
           >
             <span className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-white/60">
               Interesses
@@ -125,7 +125,7 @@ const PersonalScreen = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.35, ease: EASE_OUT_EXPO }}
-            className="md:col-span-4 p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm flex flex-col justify-between"
+            className="md:col-span-4 p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm flex flex-col justify-between"
           >
             <div>
               <span className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-white/60">
@@ -158,7 +158,7 @@ const PersonalScreen = () => {
                 </a>
                 <a
                   href={`mailto:${PROFILE_INFO.email}`}
-                  className="editorial-link w-fit text-white/75 hover:text-white"
+                  className="editorial-link w-fit max-w-full break-all sm:break-normal text-white/75 hover:text-white"
                 >
                   {PROFILE_INFO.email}
                 </a>

@@ -121,8 +121,8 @@ const BrowserVideoShowcase = ({ project, accent }) => {
       className="w-full rounded-2xl overflow-hidden bg-white border border-[#161614]/10 shadow-[0_24px_60px_-24px_rgba(22,22,20,0.22)] hover:-translate-y-1.5 hover:shadow-[0_32px_70px_-22px_rgba(22,22,20,0.28)] transition-all duration-500 ease-out"
     >
       {/* Clean browser window bar */}
-      <div className="h-10 px-4 bg-[#f5f3ed] border-b border-[#161614]/10 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 shrink-0">
+      <div className="h-10 px-3 sm:px-4 bg-[#f5f3ed] border-b border-[#161614]/10 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="hidden xs:flex items-center gap-1.5 shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-[#e36c5b]/70" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#eab74f]/70" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#5cb874]/70" />
@@ -508,7 +508,7 @@ const FeaturedRow = ({ project, index, onActivateTheme }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
-      className="relative py-16 sm:py-24 border-t border-[#161614]/10 scroll-mt-20"
+      className="relative py-12 sm:py-24 border-t border-[#161614]/10 scroll-mt-20"
     >
       {/* Subtle organic radial color aura behind each project */}
       <div
@@ -521,7 +521,7 @@ const FeaturedRow = ({ project, index, onActivateTheme }) => {
         }}
       />
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         {/* Text column */}
         <div
           className={`lg:col-span-5 space-y-5 ${
@@ -544,7 +544,7 @@ const FeaturedRow = ({ project, index, onActivateTheme }) => {
               onMouseEnter={() => setTitleHover(true)}
               onMouseLeave={() => setTitleHover(false)}
               style={{ color: titleHover ? theme.accent : "#161614" }}
-              className="font-serif-editorial text-4xl sm:text-[3rem] leading-[1.05] tracking-tight transition-all duration-300 ease-out hover:translate-x-1.5 cursor-default inline-block"
+              className="font-serif-editorial text-3xl sm:text-[3rem] leading-[1.06] tracking-tight transition-all duration-300 ease-out hover:translate-x-1.5 cursor-default inline-block"
             >
               {project.githubUrl ? (
                 <a
@@ -736,7 +736,7 @@ const ArchiveRow = ({ project, isOpen, onToggle }) => {
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className={`relative w-full text-left py-5 px-4 -mx-4 rounded-xl transition-all duration-300 grid grid-cols-12 gap-3 sm:gap-4 items-baseline group overflow-hidden ${
+        className={`relative w-full text-left py-4 sm:py-5 px-3 sm:px-4 sm:-mx-4 rounded-xl transition-all duration-300 grid grid-cols-12 gap-2.5 sm:gap-4 items-baseline group overflow-hidden ${
           isOpen ? "bg-white/80 shadow-sm" : "hover:bg-white/60"
         }`}
       >
@@ -798,7 +798,7 @@ const ArchiveRow = ({ project, isOpen, onToggle }) => {
             transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
             className="overflow-hidden"
           >
-            <div className="pb-7 pt-3 px-1 sm:pl-[8.333%] grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div className="pb-6 pt-2 px-2 sm:pl-[8.333%] grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
               <div
                 className={
                   hasMedia ? "md:col-span-7 space-y-3" : "md:col-span-11 space-y-3"
@@ -983,7 +983,7 @@ const TiltPortrait = () => {
       initial={{ opacity: 0, y: 24, rotate: 1.5 }}
       animate={{ opacity: 1, y: 0, rotate: 0 }}
       transition={{ duration: 0.8, delay: 0.2, ease: EASE_OUT_EXPO }}
-      className="w-full max-w-[290px] mx-auto lg:ml-auto lg:mr-0 rounded-3xl bg-white/90 p-3.5 border border-[#161614]/10 shadow-[0_24px_60px_-22px_rgba(22,22,20,0.22)] cursor-default"
+      className="w-full max-w-[235px] sm:max-w-[290px] mx-auto lg:ml-auto lg:mr-0 rounded-3xl bg-white/90 p-3 sm:p-3.5 border border-[#161614]/10 shadow-[0_24px_60px_-22px_rgba(22,22,20,0.22)] cursor-default"
     >
       <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#eae7df]">
         <img
@@ -1150,11 +1150,11 @@ const ProfessionalScreen = () => {
         }}
         className="sticky top-0 z-40 backdrop-blur-md border-b border-[#161614]/10"
       >
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-10 h-14 sm:h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4 shrink-0">
             <Link
               to="/"
-              className="group editorial-link text-sm font-medium text-[#161614]"
+              className="group editorial-link text-xs sm:text-sm font-medium text-[#161614] whitespace-nowrap"
             >
               <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1">
                 ←
@@ -1162,12 +1162,12 @@ const ProfessionalScreen = () => {
               Início
             </Link>
             <span className="hidden sm:inline text-[#161614]/20">/</span>
-            <span className="hidden sm:inline font-semibold text-sm tracking-tight text-[#161614]">
+            <span className="hidden sm:inline font-semibold text-sm tracking-tight text-[#161614] whitespace-nowrap">
               Gabriel Monteiro
             </span>
           </div>
 
-          <nav className="flex items-center gap-5 sm:gap-6 text-xs sm:text-sm text-[#5e5c55]">
+          <nav className="flex items-center gap-3.5 sm:gap-6 text-xs sm:text-sm text-[#5e5c55] whitespace-nowrap">
             <a
               href="#selecionados"
               className="editorial-link hover:text-[#161614] transition-colors"
@@ -1178,11 +1178,11 @@ const ProfessionalScreen = () => {
               href="#arquivo"
               className="editorial-link hover:text-[#161614] transition-colors"
             >
-              Arquivo ({PROJECTS.length})
+              Arquivo<span className="hidden sm:inline"> ({PROJECTS.length})</span>
             </a>
             <a
               href="#trajetoria"
-              className="hidden sm:inline-flex editorial-link hover:text-[#161614] transition-colors"
+              className="hidden md:inline-flex editorial-link hover:text-[#161614] transition-colors"
             >
               Trajetória
             </a>
@@ -1211,9 +1211,9 @@ const ProfessionalScreen = () => {
         </div>
       </header>
 
-      <main className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
+      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-10">
         {/* ================= HERO ================= */}
-        <section ref={heroRef} className="relative pt-14 sm:pt-20 pb-20 sm:pb-24">
+        <section ref={heroRef} className="relative pt-8 sm:pt-20 pb-14 sm:pb-24">
           {/* Gentle ambient pastel washes in the hero */}
           <motion.div
             aria-hidden="true"
@@ -1248,7 +1248,7 @@ const ProfessionalScreen = () => {
                 Oi, eu sou o
               </motion.p>
 
-              <h1 className="text-[3rem] sm:text-[4.5rem] lg:text-[5.5rem] leading-[0.98] tracking-[-0.035em] font-extrabold text-[#161614]">
+              <h1 className="text-[2.55rem] xs:text-[3rem] sm:text-[4.5rem] lg:text-[5.5rem] leading-[0.98] tracking-[-0.035em] font-extrabold text-[#161614]">
                 <RevealLine delay={0.05}>
                   <span className="inline-block hover:text-[#c85226] transition-colors duration-300 cursor-default">
                     Gabriel Monteiro
@@ -1381,7 +1381,7 @@ const ProfessionalScreen = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.48, ease: EASE_OUT_EXPO }}
-            className="relative z-10 mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
+            className="relative z-10 mt-10 sm:mt-14 grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5"
           >
             {HERO_JUMP_TILES.map((tile, idx) => {
               const isHover = hoveredTile === idx;
@@ -1453,7 +1453,7 @@ const ProfessionalScreen = () => {
         <section
           id="arquivo"
           ref={archiveRef}
-          className="scroll-mt-24 pt-24 sm:pt-32"
+          className="scroll-mt-24 pt-16 sm:pt-32"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#161614]/10">
             <div>
@@ -1488,7 +1488,7 @@ const ProfessionalScreen = () => {
                     setSelectedCategory(category.id);
                     setExpandedId(null);
                   }}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
+                  className={`relative px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
                     active
                       ? "text-[#f7f6f2]"
                       : "text-[#5e5c55] hover:text-[#161614]"
@@ -1563,7 +1563,7 @@ const ProfessionalScreen = () => {
         <section
           id="trajetoria"
           ref={trajectoryRef}
-          className="scroll-mt-24 pt-24 sm:pt-32 pb-24 sm:pb-32"
+          className="scroll-mt-24 pt-16 sm:pt-32 pb-16 sm:pb-32"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 border-t border-[#161614]/10 pt-14">
             {/* Left column: Professional Experience & Education */}
@@ -1696,7 +1696,7 @@ const ProfessionalScreen = () => {
                 <h3 className="text-xs font-mono-code uppercase tracking-[0.18em] text-[#7c7970] mb-3">
                   Idiomas
                 </h3>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 sm:gap-3">
                   {PROFILE_INFO.languages.map((lang) => (
                     <div
                       key={lang.name}
@@ -1720,21 +1720,21 @@ const ProfessionalScreen = () => {
       {/* ================= CONTRAST EDITORIAL FOOTER ================= */}
       <footer
         id="contato"
-        className="relative z-10 bg-[#141413] text-[#f7f6f2] pt-20 pb-12 px-6 sm:px-10"
+        className="relative z-10 bg-[#141413] text-[#f7f6f2] pt-14 sm:pt-20 pb-10 sm:pb-12 px-5 sm:px-10"
       >
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 sm:pb-16 border-b border-white/10">
             <div className="lg:col-span-7">
               <span className="font-mono-code text-xs uppercase tracking-[0.2em] text-white/60">
                 Contato
               </span>
-              <h2 className="font-serif-editorial text-5xl sm:text-6xl lg:text-7xl leading-none mt-4">
+              <h2 className="font-serif-editorial text-4xl sm:text-6xl lg:text-7xl leading-none mt-4">
                 Vamos{" "}
                 <span className="italic text-[#e07a52] hover:tracking-wide transition-all duration-500 inline-block cursor-default">
                   conversar?
                 </span>
               </h2>
-              <p className="text-white/60 text-base mt-6 max-w-lg leading-relaxed">
+              <p className="text-white/60 text-sm sm:text-base mt-5 sm:mt-6 max-w-lg leading-relaxed">
                 Estou disponível para vagas de desenvolvimento Full-Stack, Frontend, Mobile ou operações com IA. Se quiser ver algum dos repositórios privados em detalhe, posso apresentar em chamada.
               </p>
             </div>
@@ -1742,7 +1742,7 @@ const ProfessionalScreen = () => {
             <div className="lg:col-span-5 flex flex-col justify-end items-start lg:items-end gap-4">
               <a
                 href={`mailto:${PROFILE_INFO.email}`}
-                className="editorial-link text-lg sm:text-2xl font-medium text-white break-all"
+                className="editorial-link text-base xs:text-lg sm:text-2xl font-medium text-white break-all sm:break-normal"
               >
                 {PROFILE_INFO.email}
               </a>
