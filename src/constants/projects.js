@@ -199,23 +199,30 @@ export const PROJECTS = [
   {
     id: "dna-fountain",
     name: "Simulador DNA Fountain",
-    subtitle: "TCC em Engenharia de Software (UnB)",
+    subtitle: "TCC em Engenharia de Software (UnB) + demo web",
     category: "sistemas-pesquisa",
     origin: "TCC na UnB",
     year: "2026",
     featured: true,
     isPrivate: false,
-    commitsLabel: "172 commits",
+    commitsLabel: "173+ commits",
     description:
-      "Código, experimentos e monografia do meu Trabalho de Conclusão de Curso na UnB sobre armazenamento de dados em DNA sintético em blocos finitos. Implementei o fluxo de codificação LT com distribuição Robust Soliton, filtros bioquímicos de conteúdo GC e homopolímeros, testes determinísticos em pytest e scripts para gerar os gráficos e tabelas do relatório em LaTeX.",
+      "Simulador interativo na web, experimentos e monografia do meu Trabalho de Conclusão de Curso na UnB sobre armazenamento de dados em DNA sintético em regime de blocos finitos. O núcleo em Python implementa codificação LT com distribuição Robust Soliton, filtros bioquímicos de GC e homopolímeros e comparação entre Peeling e Eliminação Gaussiana em GF(2), exposto em uma interface React + FastAPI com animação passo a passo e assistente de parâmetros em tempo real.",
     highlights: [
-      "Codificador e decodificador LT com verificação bioquímica das sequências",
-      "18 testes automatizados em pytest e scripts para reproduzir todos os experimentos",
-      "Avaliação de overhead, taxas de recuperação e tempo de execução",
+      "Demo interativa ao vivo em dna.gabrielmonteiro.me reutilizando o núcleo Python do TCC via FastAPI",
+      "Animação passo a passo do Peeling, comparação com Eliminação Gaussiana GF(2) e integridade SHA-256",
+      "23 testes automatizados em pytest, suíte E2E em Playwright, Docker e scripts de reprodução da monografia",
     ],
-    tags: ["Python 3.12", "pytest", "LaTeX", "Teoria da Informação"],
+    tags: ["Python 3.12", "FastAPI", "React", "TypeScript", "pytest", "Playwright", "Docker"],
     githubUrl: "https://github.com/GabrielSMonteiro/DNA_Fountain",
-    liveUrl: null,
+    liveUrl: "https://dna.gabrielmonteiro.me",
+    liveLabel: "Testar ao vivo",
+    extraLinks: [
+      {
+        label: "Release v1.0-defesa",
+        url: "https://github.com/GabrielSMonteiro/DNA_Fountain/releases/tag/v1.0-defesa",
+      },
+    ],
     theme: {
       surface: "#eef6f2",
       accent: "#1f7a5c",
@@ -223,13 +230,10 @@ export const PROJECTS = [
       glow: "rgba(16, 185, 129, 0.14)",
     },
     visual: {
-      type: "research-deck",
-      slides: [
-        { label: "Arquitetura", src: "/projects/dna/diagrama_arquitetura.png" },
-        { label: "Overhead", src: "/projects/dna/grafico_overhead_sucesso.png" },
-        { label: "Resiliência", src: "/projects/dna/grafico_resiliencia.png" },
-        { label: "Custo", src: "/projects/dna/grafico_custo_computacional.png" },
-      ],
+      type: "browser-video",
+      video: "/projects/videos/dna-fountain.webm",
+      poster: "/projects/videos/dna-fountain-poster.jpg",
+      domain: "dna.gabrielmonteiro.me",
     },
   },
   {
