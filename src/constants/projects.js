@@ -126,7 +126,7 @@ export const PROFILE_INFO = {
       institution: "Universidade de Brasília (UnB)",
       period: "2022 a jul. 2027 (previsão)",
       description:
-        "TCC sobre armazenamento de dados em DNA sintético (DNA Fountain) com simulação em FPGA, projetos de sistemas embarcados, arquitetura, qualidade de software e bancos de dados relacionais e não relacionais (incluindo Oracle).",
+        "TCC sobre armazenamento de dados em DNA sintético em regime de blocos finitos (DNA Fountain, com demonstração web ao vivo em dna.gabrielmonteiro.me), projetos de sistemas embarcados, arquitetura, qualidade de software e bancos de dados relacionais e não relacionais (incluindo Oracle).",
     },
     {
       title: "Análise e Desenvolvimento de Sistemas",
