@@ -94,19 +94,25 @@ const BrowserVideoShowcase = ({ project, accent }) => {
   const { visual, name } = project;
   const containerRef = useRef(null);
   const videoRef = useRef(null);
+  const shouldLoad = useInView(containerRef, { once: true, margin: "360px 0px" });
   const isInView = useInView(containerRef, { margin: "-80px" });
   const [activeTab, setActiveTab] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+
+  const mp4Src = visual.video?.endsWith(".webm")
+    ? visual.video.replace(/\.webm$/, ".mp4")
+    : null;
 
   useEffect(() => {
     const vid = videoRef.current;
-    if (!vid || activeTab !== 0) return;
+    if (!vid || activeTab !== 0 || !shouldLoad) return;
     if (isInView && !paused) {
       vid.play().catch(() => {});
     } else {
       vid.pause();
     }
-  }, [isInView, paused, activeTab]);
+  }, [isInView, paused, activeTab, shouldLoad, videoReady]);
 
   const tabs = [
     { label: "Navegação", kind: "video" },
@@ -141,7 +147,7 @@ const BrowserVideoShowcase = ({ project, accent }) => {
               onClick={() => setPaused((p) => !p)}
               className="font-mono-code text-[10px] uppercase tracking-wider text-[#5e5c55] hover:text-[#161614] px-2.5 py-0.5 rounded border border-[#161614]/10 bg-white/80 hover:bg-white transition-colors"
             >
-              {paused ? "Play" : "Pausar"}
+              {!videoReady && shouldLoad ? "Carregando" : paused ? "Play" : "Pausar"}
             </button>
           ) : (
             <span className="font-mono-code text-[10px] uppercase tracking-wider text-[#8d8a80]">
@@ -152,23 +158,44 @@ const BrowserVideoShowcase = ({ project, accent }) => {
       </div>
 
       {/* Viewport */}
-      <div className="relative w-full aspect-[16/10] bg-[#161614] overflow-hidden">
+      <div className="relative w-full aspect-[16/10] bg-[#f2f0ea] overflow-hidden">
         {currentTab.kind === "video" ? (
-          <video
-            ref={videoRef}
-            src={visual.video}
-            poster={visual.poster}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover"
-          />
+          <>
+            {visual.poster && (
+              <img
+                src={visual.poster}
+                alt={`Prévia de ${name}`}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}
+            {shouldLoad && (
+              <video
+                ref={videoRef}
+                poster={visual.poster}
+                muted
+                loop
+                playsInline
+                preload="auto"
+                onCanPlay={() => setVideoReady(true)}
+                onLoadedData={() => setVideoReady(true)}
+                className={`relative z-10 w-full h-full object-cover transition-opacity duration-500 ${
+                  videoReady ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <source src={visual.video} type="video/webm" />
+                {mp4Src && <source src={mp4Src} type="video/mp4" />}
+              </video>
+            )}
+          </>
         ) : (
           <motion.img
             key={currentTab.src}
             src={currentTab.src}
             alt={`${name} (${currentTab.label})`}
+            loading="lazy"
+            decoding="async"
             initial={{ opacity: 0, scale: 1.02 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
@@ -393,10 +420,34 @@ const HardwareGalleryShowcase = ({ project, accent }) => {
   const { visual, name } = project;
   const items = visual.items || [];
   const [index, setIndex] = useState(0);
+  const [videoReady, setVideoReady] = useState(false);
+  const stageRef = useRef(null);
+  const videoRef = useRef(null);
+  const isInView = useInView(stageRef, { margin: "-80px" });
   const current = items[index] || items[0];
+  const currentMp4 = current?.video?.endsWith(".webm")
+    ? current.video.replace(/\.webm$/, ".mp4")
+    : null;
+
+  useEffect(() => {
+    setVideoReady(false);
+  }, [index]);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || current?.kind !== "video") return;
+    if (isInView) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  }, [isInView, current, videoReady]);
 
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-[#161614]/10 bg-white shadow-[0_24px_60px_-24px_rgba(22,22,20,0.22)] hover:-translate-y-1.5 hover:shadow-[0_32px_70px_-22px_rgba(22,22,20,0.28)] transition-all duration-500 ease-out">
+    <div
+      ref={stageRef}
+      className="w-full rounded-2xl overflow-hidden border border-[#161614]/10 bg-white shadow-[0_24px_60px_-24px_rgba(22,22,20,0.22)] hover:-translate-y-1.5 hover:shadow-[0_32px_70px_-22px_rgba(22,22,20,0.28)] transition-all duration-500 ease-out"
+    >
       <div
         className={`relative w-full aspect-[16/10] overflow-hidden ${
           current?.bg || "bg-[#161614]"
@@ -404,25 +455,48 @@ const HardwareGalleryShowcase = ({ project, accent }) => {
       >
         <AnimatePresence mode="wait">
           {current?.kind === "video" ? (
-            <motion.video
+            <motion.div
               key={current.video}
-              src={current.video}
-              poster={current.poster}
-              autoPlay
-              muted
-              loop
-              playsInline
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-              className="w-full h-full object-cover"
-            />
+              className="relative w-full h-full"
+            >
+              {current.poster && (
+                <img
+                  src={current.poster}
+                  alt={`Prévia de ${name}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              )}
+              <video
+                ref={videoRef}
+                poster={current.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                onCanPlay={() => setVideoReady(true)}
+                onLoadedData={() => setVideoReady(true)}
+                className={`relative z-10 w-full h-full object-cover transition-opacity duration-500 ${
+                  videoReady ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <source src={current.video} type="video/webm" />
+                {currentMp4 && <source src={currentMp4} type="video/mp4" />}
+              </video>
+            </motion.div>
           ) : (
             <motion.img
               key={current?.src}
               src={current?.src}
               alt={`${name} (${current?.label})`}
+              loading="lazy"
+              decoding="async"
               initial={{ opacity: 0, scale: 1.02 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
