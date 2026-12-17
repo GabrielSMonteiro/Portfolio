@@ -5,7 +5,7 @@ import { FEATURED_PROJECTS, PROFILE_INFO } from "../constants";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
-const PERSONAL_CHIPS = ["Cruzeiro", "Futebol", "Música", "3D"];
+const PERSONAL_CHIPS = ["Cruzeiro", "Geografia", "Terrários", "Games", "Animes"];
 
 const FEATURED_SHORTCUTS = [
   { label: "Voe Junto", hash: "#projeto-voe-junto" },
